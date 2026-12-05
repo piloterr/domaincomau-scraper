@@ -382,7 +382,7 @@ Example response from the API reference, abridged — real values depend on the 
 |---|---|---|
 | `results[]` | object[] |  |
 | `results[].id` | integer |  |
-| `results[].tag` | object |  |
+| `results[].tag` | null |  |
 | `results[].url` | string |  |
 | `results[].image` | string |  |
 | `results[].price` | integer |  |
@@ -398,13 +398,13 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].bathrooms` | integer |  |
 | `results[].carspaces` | integer |  |
 | `results[].longitude` | number |  |
-| `results[].price_max` | object |  |
-| `results[].auction_at` | object |  |
+| `results[].price_max` | null |  |
+| `results[].auction_at` | null |  |
 | `results[].promo_type` | string |  |
 | `results[].agency_name` | string |  |
 | `results[].listing_type` | string |  |
-| `results[].price_period` | object |  |
-| `results[].land_area_sqm` | object |  |
+| `results[].price_period` | null |  |
+| `results[].land_area_sqm` | null |  |
 
 ## Code examples in other languages
 

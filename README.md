@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Domain.com.au Scraper API by Piloterr – scrape Domain.com.au data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=domaincomau-scraper"><img src="images/banner.png" alt="Domain.com.au Scraper API by Piloterr – scrape Domain.com.au data as JSON" width="100%"></a>
 </p>
 
 # Domain.com.au Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=domaincomau-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Domain.com.au Scraper API** lets you extract public data from Domain.com.au as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Domain.com.au Property API** — Read one Domain.com.au listing from its URL.
-- **Domain.com.au Search API** — Search Domain.com.au by suburb.
+- **Domain.com.au Property API** — Read one Domain.com.au listing from its URL: price, features, address, coordinates, photos, agency, agents and inspection times.
+- **Domain.com.au Search API** — Search Domain.com.au listings for sale, rent or sold by suburb or search URL, with price, features, address, agency and paging.
 
 Use it for property price monitoring, market analytics, investment sourcing or rental yield models.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Domain.com.au Property API](#domaincomau-property-api) | `/v2/domaincomau/property` | 200 | Read one Domain.com.au listing from its URL. The response is a flat object with price, address, agency, and photos. |
-| [Domain.com.au Search API](#domaincomau-search-api) | `/v2/domaincomau/search` | 200 | Search Domain.com.au by suburb. mode is sale, rent, or sold. page starts at 1. Each card has a dollar price and a price label rebuilt from that amount. |
+| [Domain.com.au Property API](#domaincomau-property-api) | `/v2/domaincomau/property` | 200 | Read one Domain.com.au listing from its URL |
+| [Domain.com.au Search API](#domaincomau-search-api) | `/v2/domaincomau/search` | 200 | Search Domain.com.au listings for sale, rent or sold by suburb or search URL, with price, features, address, agency and paging. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=domaincomau-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Domain.com.au Property API
 
-Read one Domain.com.au listing from its URL. The response is a flat object with price, address, agency, and photos.
+Read one Domain.com.au listing from its URL: price, features, address, coordinates, photos, agency, agents and inspection times.
 
 `GET | POST https://api.piloterr.com/v2/domaincomau/property` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -110,7 +110,7 @@ type DomainComAuProperty = {
   carspaces?: number;
   listed_at?: string;
   longitude?: number;
-  price_max?: unknown;
+  price_max?: number;
   agency_url?: string;
   auction_at?: unknown;
   promo_type?: string;
@@ -199,35 +199,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | integer |  |
-| `url` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `state` | string |  |
-| `agents[]` | object[] |  |
+| `id` | integer | Domain listing id. |
+| `url` | string | Listing URL. |
+| `image` | string | First photo URL. |
+| `price` | integer | Price, or lower bound of a range. |
+| `state` | string | Australian state code. |
+| `agents[]` | object[] | Listing agents: name, phone, email, profile_url and photo. |
 | `agents[].name` | string |  |
 | `agents[].email` | string |  |
 | `agents[].phone` | string |  |
 | `agents[].photo` | string |  |
 | `agents[].profile_url` | string |  |
-| `images` | string[] |  |
-| `status` | string |  |
-| `street` | string |  |
-| `suburb` | string |  |
-| `address` | string |  |
-| `bedrooms` | integer |  |
-| `currency` | string |  |
-| `headline` | string |  |
-| `latitude` | number |  |
-| `postcode` | string |  |
-| `agency_id` | integer |  |
-| `bathrooms` | integer |  |
-| `carspaces` | integer |  |
-| `listed_at` | string |  |
+| `images` | string[] | Photo URLs. |
+| `status` | string | Listing status reported by the site, such as live. |
+| `street` | string | Street name. |
+| `suburb` | string | Suburb. |
+| `address` | string | Full address. |
+| `bedrooms` | integer | Number of bedrooms. |
+| `currency` | string | AUD when a price is present. |
+| `headline` | string | Headline of the advert. |
+| `latitude` | number | Latitude of the property. |
+| `postcode` | string | Postcode. |
+| `agency_id` | integer | Domain agency id. |
+| `bathrooms` | integer | Number of bathrooms. |
+| `carspaces` | integer | Number of car spaces. |
+| `listed_at` | string | Listing date. |
 
 ## Domain.com.au Search API
 
-Search Domain.com.au by suburb. mode is sale, rent, or sold. page starts at 1. Each card has a dollar price and a price label rebuilt from that amount.
+Search Domain.com.au listings for sale, rent or sold by suburb or search URL, with price, features, address, agency and paging.
 
 `GET | POST https://api.piloterr.com/v2/domaincomau/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -380,7 +380,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listing cards of the requested page: id, url, title, price fields, features, address, agency and inspection times. |
 | `results[].id` | integer |  |
 | `results[].tag` | null |  |
 | `results[].url` | string |  |
@@ -433,7 +433,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Domain.com.au plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Domain.com.au plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=domaincomau-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -449,7 +449,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/domaincomau/property` **200**, `/v2/domaincomau/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/domaincomau/property` **200**, `/v2/domaincomau/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=domaincomau-scraper) for plans.
 
 ### What data does the Domain.com.au API return?
 
@@ -496,20 +496,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=domaincomau-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=domaincomau-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=domaincomau-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=domaincomau-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Domain.com.au is a trademark of its respective owner. This repository is not affiliated with or endorsed by Domain.com.au. Examples are released under the MIT license.</sub>
